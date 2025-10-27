@@ -1,0 +1,462 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #0d1117;
+  --card-bg: #161b22;
+  --accent: #00ffd5;
+  --accent-hover: #00d4b4;
+  --text: #e6edf3;
+  --muted: #9aa3ad;
+  --icon-yellow: #ffd84d;
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+i {
+  margin-right: 6px;
+}
+
+/* === Reset === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column; /* stack vertically */
+  align-items: flex-start; /* align to left */
+  gap: 6px; /* spacing between lines */
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+
+
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.3s, color 0.3s;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* === Header === */
+.header {
+  text-align: center;
+  padding: 1.8rem 1rem;
+  background: var(--card-bg);
+  box-shadow: 0 2px 10px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header h1 {
+  font-size: clamp(1.4rem, 2vw + 0.8rem, 2rem);
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  word-wrap: break-word;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+}
+
+/* Smaller header for info page */
+.header.small {
+  text-align: left;
+  padding: 1rem 1.5rem;
+}
+
+.back-btn {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.back-btn:hover {
+  color: var(--accent-hover);
+}
+
+/* === Filters === */
+.filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.2rem 1rem;
+  background: transparent;
+}
+
+input,
+select {
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid #2b2f35;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  min-width: 200px;
+  width: 100%;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 8px rgba(0, 255, 213, 0.25);
+}
+
+/* === Clubs Grid === */
+
+.club-header .club-logo {
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #1e242c;
+  padding: 5px;
+  box-shadow: 0 0 10px rgba(0, 255, 213, 0.15);
+}
+
+.club-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.club-top .type {
+  margin-top: 4px;
+  background: rgb(91, 201, 245);
+  color: #000;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.club-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.8rem;
+  flex-wrap: nowrap;
+  margin-bottom: 0.4rem;
+}
+
+
+.club-title {
+  flex: 1;
+}
+
+.club-info-logo {
+  width: 100px;
+  height: 100px;
+  display: block;
+  margin: 0 auto 1rem;
+  border-radius: 20px;
+  object-fit: cover;
+  background: #1e242c;
+  padding: 8px;
+  box-shadow: 0 0 15px rgba(0, 255, 213, 0.15);
+}
+
+.clubs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.club-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: 0 4px 15px var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.club-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px var(--shadow);
+  border: 1px solid var(--accent);
+}
+
+.club-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.club-header h2 {
+  font-size: 1.15rem;
+  color: var(--accent);
+  margin: 0;
+  flex: none;
+}
+
+.type {
+ background: var(--accent);
+  color: black;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.desc {
+  margin: 1rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.info-btn {
+  background: var(--accent);
+  border: none;
+  color: #000;
+  border-radius: 10px;
+  padding: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  text-align: center;
+}
+
+.info-btn:hover {
+  background: var(--accent-hover);
+  transform: scale(1.02);
+}
+
+/* === Club Info Page === */
+.club-info {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.info-card {
+  background: var(--card-bg);
+  padding: 1.6rem;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px var(--shadow);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.info-card h2 {
+  color: var(--accent);
+  font-size: clamp(1.4rem, 2vw + 0.8rem, 1.8rem);
+  margin-bottom: 0.5rem;
+  word-wrap: break-word;
+}
+
+.info-type {
+  color: var(--muted);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.info-desc {
+  line-height: 1.6;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.details {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.details p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.links {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.links a {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.links a:hover {
+  color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+/* === Footer === */
+footer {
+  text-align: center;
+  padding: 1.2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: auto;
+  border-top: 1px solid #22262c;
+}
+
+/* === Animations === */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === Responsive Tweaks === */
+@media (max-width: 768px) {
+  .filters {
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+
+  input,
+  select {
+    min-width: unset;
+    width: 100%;
+    font-size: 0.9rem;
+  }
+
+  .club-card {
+    padding: 1.2rem;
+  }
+
+  .clubs {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .club-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .club-header h2 {
+    font-size: 1rem;
+  }
+
+  .type {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 1.2rem 0.8rem;
+  }
+
+  .header h1 {
+    font-size: 1.4rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+  }
+
+  .clubs {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 0.8rem;
+  }
+
+  .club-card {
+    padding: 1rem;
+  }
+
+  .info-card {
+    padding: 1.2rem;
+  }
+
+  .info-desc,
+  .details p {
+    font-size: 0.85rem;
+  }
+
+  .info-btn {
+    font-size: 0.9rem;
+  }
+
+  .links a {
+    font-size: 0.85rem;
+  }
+}
+
+/* === Better width control for larger screens === */
+@media (min-width: 769px) {
+  .filters {
+    justify-content: center;
+    gap: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  input,
+  select {
+    flex: 1;
+    max-width: 300px;
+  }
+
+  .info-btn {
+    align-self: center;
+    width: auto;
+    padding: 0.8rem 1.5rem;
+    min-width: 160px;
+    max-width: 220px;
+  }
+
+  .club-card {
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .club-info {
+    padding: 2rem;
+  }
+}
+
